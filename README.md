@@ -1,9 +1,59 @@
-# Mi Marcador
+<div align="center">
 
-PWA mobile-first para llevar el puntaje de juegos de cartas, de mesa y personalizados.
-React + Vite + Tailwind CSS + Lucide. Todo se guarda solo en `localStorage` y funciona sin conexión.
+# 🎲 Mi Marcador
 
-## Correr
+**El marcador universal para tus noches de juego.**
+Lleva el puntaje de juegos de cartas, de mesa o inventados por ti, desde el celular y sin conexión.
+
+[![Abrir la app](https://img.shields.io/badge/Abrir_la_app-d63c27?style=for-the-badge&logo=googlechrome&logoColor=white)](https://bzrdub.github.io/mi-marcador/)
+[![Deploy](https://github.com/bzrdub/mi-marcador/actions/workflows/deploy.yml/badge.svg)](https://github.com/bzrdub/mi-marcador/actions/workflows/deploy.yml)
+
+![React](https://img.shields.io/badge/React_19-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![PWA](https://img.shields.io/badge/PWA-5A0FC8?style=flat-square&logo=pwa&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=flat-square&logo=githubpages&logoColor=white)
+
+<img src="docs/capturas/preview.png" alt="Pantallas de Mi Marcador: inicio, ronda de UNO, contador de Carcassonne y podio de Catan" width="100%">
+
+</div>
+
+## ✨ Qué hace
+
+- **12 juegos listos para jugar**: Carioca, UNO (Clásico, Flip, Dos y No Mercy), Generala, Yahtzee, Dominó,
+  Catan, Carcassonne, Scrabble y Rummikub, cada uno con sus reglas de puntaje.
+- **Tus propios juegos**: crea plantillas con el modo de puntaje, la condición de victoria, nombres de rondas y botones rápidos que quieras.
+- **Tres formas de anotar**: por rondas (tabla clásica), contador en vivo (+1, +5…) y tabla de dados con bonus automáticos.
+- **Condiciones de victoria flexibles**: mayor o menor puntaje, primero en llegar a una meta, "al llegar alguien a X gana el menor" o un número fijo de rondas.
+- **Deshacer sin miedo**: todo se calcula desde el historial de jugadas, así que deshacer funciona incluso después de terminar.
+- **Podio y revancha**: al terminar muestra el ganador, el podio y un botón para repetir con los mismos jugadores.
+- **Instalable y offline**: se agrega a la pantalla de inicio y funciona sin internet; los datos quedan solo en tu dispositivo.
+
+## 📱 Capturas
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/capturas/inicio.png" width="200" alt="Inicio"><br><sub>Inicio y partidas en curso</sub></td>
+    <td align="center"><img src="docs/capturas/anotar-ronda.png" width="200" alt="Anotar ronda"><br><sub>Anotar una ronda de UNO</sub></td>
+    <td align="center"><img src="docs/capturas/contador.png" width="200" alt="Contador"><br><sub>Contador en vivo</sub></td>
+    <td align="center"><img src="docs/capturas/podio.png" width="200" alt="Podio"><br><sub>Podio al terminar</sub></td>
+  </tr>
+</table>
+
+## 🚀 Pruébala
+
+Abre **<https://bzrdub.github.io/mi-marcador/>** en el celular y elige *Agregar a pantalla de inicio*
+(en iPhone, desde el botón Compartir de Safari). Desde ahí funciona como una app más, incluso sin conexión.
+
+## 🛠️ Tecnologías
+
+- **React 19** + **Vite** con rutas por hash (funciona en cualquier subcarpeta y sin servidor).
+- **Tailwind CSS 4** con tokens propios y **Lucide** para los íconos.
+- **vite-plugin-pwa / Workbox**: manifest, service worker y caché de fuentes para uso offline.
+- **localStorage** como base de datos: sin cuentas, sin backend, sin rastreo.
+- **GitHub Actions** compila y publica en **GitHub Pages** en cada push a `main`.
+
+## 💻 Correr en local
 
 ```bash
 npm install
@@ -12,10 +62,7 @@ npm run build      # genera dist/ con service worker y manifest
 npm run preview    # sirve dist/ para probar la PWA instalable
 ```
 
-Para instalarla en el celular hay que servir `dist/` por **HTTPS** (Netlify, Vercel, GitHub Pages, Cloudflare Pages…)
-y luego usar "Agregar a pantalla de inicio". `base: './'` permite publicarla en cualquier subcarpeta.
-
-## Estructura
+## 🗂️ Estructura
 
 ```
 src/
@@ -31,7 +78,7 @@ src/
 scripts/make-icons.mjs    regenera los PNG desde public/favicon.svg (requiere Playwright)
 ```
 
-## Modelo de datos
+## 🧩 Modelo de datos
 
 **Plantilla de juego**: `{ id, name, icon, color, category, builtin, mode: 'rounds'|'counter'|'dice',
 win: { type: 'highest'|'lowest'|'target'|'limit', target }, rounds: { count, names[] }, quickButtons[],
@@ -42,7 +89,7 @@ status, draft, draftOrder, draftWinner, actions[{ id, ts, type, round, items[{ p
 
 Totales, historial y podio se calculan desde `actions`; "Deshacer" quita lo último (incluso después de terminar).
 
-## Notas de reglas
+## 📏 Notas de reglas
 
 - **UNO (todas)**: por defecto cada jugador suma las cartas que le quedaron y, cuando alguien llega a la meta,
   gana quien tenga menos ("Al llegar alguien a X, gana el menor"). Al empezar puedes cambiarlo a "Primero en llegar a X"
@@ -51,7 +98,7 @@ Totales, historial y podio se calculan desde `actions`; "Deshacer" quita lo últ
 - **Yahtzee**: bonus +35 automático si la sección superior suma 63 o más, y bonus Yahtzee de +100 por cada Yahtzee extra.
 - **Rummikub**: los demás anotan sus fichas en negativo; "Ganó la ronda" recibe la suma en positivo.
 
-## Estilo visual
+## 🎨 Estilo visual
 
 Estética de juego de mesa editorial: fondo de papel cálido (`paper`), superficies tipo cartulina (`card`),
 tinta casi negra (`ink`) y acentos tomate (`accent`) y mostaza (`gold`). Las fichas y botones principales
