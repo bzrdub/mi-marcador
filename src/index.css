@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Estética: juego de mesa editorial. Papel cálido, tinta casi negra,
+   fichas con borde de tinta y sombra dura, acento tomate y mostaza. */
+@theme {
+  --font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+
+  --color-paper: #f3ebdd;       /* fondo */
+  --color-card: #fffaf1;        /* superficie (cartulina) */
+  --color-chip: #eadfcb;        /* superficie secundaria / teclas */
+  --color-chip-strong: #dccdb3; /* estado presionado */
+  --color-line: #d3c3a8;        /* bordes suaves */
+  --color-ink: #1e1a16;         /* tinta principal */
+  --color-ink-soft: #4a4038;
+  --color-ink-mute: #74675a;
+
+  --color-accent: #c8402a;      /* tomate */
+  --color-accent-strong: #a3301d;
+  --color-accent-soft: #f6d9cf;
+  --color-gold: #d99a1e;        /* mostaza */
+  --color-gold-soft: #f6e4bb;
+
+  --color-pos: #2f7d4f;
+  --color-pos-strong: #23603c;
+  --color-pos-soft: #d7ebdc;
+  --color-neg: #b3261e;
+  --color-neg-strong: #8c1d17;
+  --color-neg-soft: #f5d5d0;
+
+  --shadow-token: 3px 3px 0 0 #1e1a16;
+  --shadow-token-sm: 2px 2px 0 0 #1e1a16;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  background-color: var(--color-paper);
+  /* grano de papel muy sutil */
+  background-image: radial-gradient(rgb(30 26 22 / 0.035) 1px, transparent 1px);
+  background-size: 6px 6px;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+@layer base {
+  h1, h2 { font-family: var(--font-display); font-optical-sizing: auto; letter-spacing: -0.01em; }
+}
+button { cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: scale .08s ease, background-color .15s ease, box-shadow .08s ease; }
+/* Respuesta táctil uniforme en todos los botones */
+button:not(:disabled):active { scale: 0.97; }
+input { font-size: 16px; } /* evita el zoom automático de iOS */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@keyframes up { from { transform: translateY(24px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes pop { 0% { transform: scale(1) } 40% { transform: scale(1.12) } 100% { transform: scale(1) } }
